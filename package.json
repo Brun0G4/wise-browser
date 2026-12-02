@@ -1,0 +1,50 @@
+{
+  "name": "wise-browser",
+  "version": "1.0.48",
+  "description": "Gerenciador local de perfis do Google Chrome",
+  "author": "Wise Browser",
+  "private": true,
+  "main": "out/desktop/main.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "build": "tsc -p tsconfig.desktop.json && tsc -p tsconfig.json && vite build --base ./",
+    "test": "tsc -p tsconfig.desktop.json && node --test tests/*.test.cjs",
+    "dist": "npm run build && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.0",
+    "vite": "^7.0.0",
+    "typescript": "~5.9.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "lucide-react": "^0.468.0"
+  },
+  "build": {
+    "appId": "local.wise.browser",
+    "productName": "Wise Browser",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/desktop/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/ninja.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
