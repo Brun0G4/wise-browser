@@ -24,7 +24,12 @@ export type ProxyRetestResult = {passed:number; failed:number}
 export type Result = {ok:true; data:unknown}|{ok:false; error:string}
 export type LaunchResult = {approvalPath:string}|void
 export type ProfileDiskUsage = {bytes:number; files:number; partial:boolean}
+export type UpdateState = {phase:'disabled'|'idle'|'checking'|'current'|'available'|'downloading'|'ready'|'installing'|'error'; version?:string; percent?:number; error?:string}
 export interface Api {
+  updateState(): Promise<UpdateState>
+  checkUpdates(): Promise<UpdateState>
+  downloadUpdate(): Promise<UpdateState>
+  installUpdate(): Promise<void>
   copyLightProfile(id:string): Promise<{directory:string; omittedBytes:number; omittedFolders:{name:string;bytes:number}[]}|null>
   profileDiskUsage(id:string): Promise<ProfileDiskUsage|null>
   listUserAgents(): Promise<string[]>

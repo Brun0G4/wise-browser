@@ -4,6 +4,7 @@ import { ArrowRight, Flame, Network, Activity, ChevronLeft, ChevronRight, Circle
 import { api, bytes, date, IconButton, Modal, NoticeContext } from './shared'
 import { ReleaseNotes } from './release-notes'
 import { ProxyList } from './proxy-list'
+import { AppUpdates } from './app-updates'
 import { ProfileDetails } from './profile-details'
 import { NameForm, Preferences, ProfileForm } from './forms'
 import {browserNames} from '../desktop/types'
@@ -203,6 +204,7 @@ export function App() {
         </IconButton>
         <span><active.icon size={17}/>{active.title}</span>
       </div><div className="actions">
+        <AppUpdates blocked={Boolean(editor||approval||busy)}/>
         <IconButton label="Atualizar painel" disabled={busy} onClick={()=>void run(()=>reload(true))}><RefreshCw size={17}/></IconButton>
         <IconButton label="Abrir configurações" onClick={()=>go('settings')}><Settings2 size={18}/></IconButton>
       </div></header>

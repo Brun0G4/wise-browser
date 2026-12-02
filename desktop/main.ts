@@ -8,6 +8,7 @@ import { mkdir, realpath, readFile, writeFile, rm, stat } from 'node:fs/promises
 import { dirname, isAbsolute, join, normalize, relative, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Store } from './database'
+import {updateState,checkUpdates,downloadUpdate,installUpdate} from './updates'
 import { Browsers, browserPath } from './chrome'
 import { exportBackup, importBackup } from './backup'
 import {selectProxies} from './proxy-pool'
@@ -261,6 +262,20 @@ function savedProxyValue(raw:unknown) {
   return proxy.value
 }
 function endpoints() {
+  handler('updateState',updateState,false)
+  handler('checkUpdates',checkUpdates,false)
+  handler('downloadUpdate',downloadUpdate,false)
+  handler('installUpdate',async ()=>{
+    if (updateState().phase!=='ready') return
+    await browsers.refresh(true)
+    if (profileOperations.size || !browsers.available || store.profiles().some(p=>!browsers.isStopped(p))) {
+      throw new Error('Feche os Browsers em execução e aguarde o monitoramento antes de instalar.')
+    }
+    await writeFile(join(app.getPath('userData'),'last-open.json'),'[]')
+    if (profileOperations.size) throw new Error('Aguarde as operações dos Browsers antes de instalar.')
+    quitting = true
+    installUpdate()
+  })
   handler('listUserAgents',()=>store.userAgents())
   handler('addUserAgents',raw=>{
     const text = string(raw,1024*1024,true)
@@ -535,6 +550,10 @@ else {
     session.defaultSession.setPermissionCheckHandler(()=>false)
     endpoints()
     await openWindow()
+    if (app.isPackaged && process.platform==='win32') {
+      void checkUpdates()
+      setInterval(()=>void checkUpdates(),30*60*1000).unref()
+    }
     if (store.settings().reopen) {
       void serialize(async ()=>{
         const previous:unknown = JSON.parse(await readFile(join(app.getPath('userData'),'last-open.json'),'utf8').catch(()=>'[]'))

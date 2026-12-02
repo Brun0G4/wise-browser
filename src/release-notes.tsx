@@ -2,6 +2,7 @@ import {History} from 'lucide-react'
 import {version} from '../package.json'
 
 const releases = [
+  {version:'1.0.49', summary:'Atualizações pelo GitHub com confirmação de download e instalação dentro do app.'},
   {version:'1.0.48', summary:'Cópia leve de Browsers para outro diretório e consultas diretas por perfil.'},
   {version:'1.0.47', summary:'Abertura simultânea de Browsers e menos leituras de pastas em segundo plano.'},
   {version:'1.0.40', summary:'Detalhes de armazenamento dos Browsers e autorização de extensões na interface.'},
